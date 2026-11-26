@@ -1,0 +1,22 @@
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.env
+.env.*
+*password*
+*secret*
+*.sql
+*.log
+results.txt
+auth - copia/
+respaldo_juegos*
+*.sqlite
+*.sqlite3
+*.db
+!.env.example
