@@ -1,110 +1,105 @@
+# Despliegue en producción - Sistema de videojuegos
 
-[![CI](https://github.com/ivyy011/videojuegos-flask-actions/actions/workflows/ci.yml/badge.svg)](https://github.com/ivyy011/videojuegos-flask-actions/actions/workflows/ci.yml)
+## Descripción del proyecto
 
-[![Coverage](https://codecov.io/gh/ivyy011/videojuegos-flask-actions/branch/main/graph/badge.svg)](https://codecov.io/gh/ivyy011/videojuegos-flask-actions)
+En esta actividad realicé el despliegue en producción de una aplicación web para la administración de videojuegos, desarrollada con Flask y MySQL. La aplicación cuenta con un sistema de registro e inicio de sesión de usuarios, además de las funciones para agregar, consultar, editar y eliminar videojuegos.
 
+Para realizar el despliegue utilicé Docker, Docker Compose y Gunicorn desde GitHub Codespaces, sin necesidad de instalar Docker en mi computadora.
 
-\# Pruebas unitarias de la microaplicación de videojuegos
+## Tecnologías utilizadas
 
+- Python 3.14
+- Flask
+- Flask-Login
+- SQLAlchemy
+- MySQL 8.0
+- Gunicorn
+- Docker
+- Docker Compose
+- Git y GitHub
+- GitHub Codespaces
 
+## Configuración de producción
 
-\## Descripción del proyecto
+Se creó un Dockerfile para construir la imagen de la aplicación, instalar las dependencias y ejecutar Flask mediante Gunicorn.
 
+También se creó el archivo docker-compose.yml para administrar los contenedores de la aplicación web y la base de datos MySQL. Se configuró un volumen para conservar los datos almacenados.
 
+## Variables de entorno
 
-En esta actividad realicé pruebas unitarias de mi microaplicación de videojuegos desarrollada con Python y Flask. La aplicación utiliza SQLAlchemy como ORM, MySQL como base de datos y Flask-Login para la autenticación de usuarios. También integré una API REST para consultar y administrar videojuegos.
+Las variables de entorno utilizadas fueron:
 
+| Variable | Descripción |
+|---|---|
+| MYSQL_ROOT_PASSWORD | Contraseña del administrador de MySQL. |
+| MYSQL_PASSWORD | Contraseña del usuario de la base de datos. |
+| MYSQL_DATABASE | Nombre de la base de datos. |
+| MYSQL_USER | Usuario de MySQL. |
+| DATABASE_URL | Dirección de conexión a la base de datos. |
+| SECRET_KEY | Clave de seguridad para las sesiones de Flask. |
 
+Las contraseñas se almacenan en un archivo .env que se excluye del repositorio mediante .gitignore.
 
-El objetivo fue comprobar que los modelos, las rutas protegidas y la API funcionaran correctamente.
+## Pasos para ejecutar la aplicación
 
+1. Clonar el repositorio videojuegos-prod.
+2. Acceder a la carpeta del proyecto.
+3. Crear el archivo .env tomando como referencia el archivo .env.example y asignar contraseñas seguras a las variables.
+4. Construir y levantar los contenedores con Docker Compose.
+5. Acceder a http://localhost o al puerto 80 reenviado en GitHub Codespaces.
+6. Registrar un usuario e iniciar sesión.
 
+## Comandos utilizados
 
-\## Entorno de pruebas
+- `docker --version`: verificar la versión de Docker.
+- `docker compose version`: verificar la versión de Docker Compose.
+- `docker compose up --build -d`: construir y ejecutar los contenedores.
+- `docker compose ps`: consultar el estado de los contenedores.
+- `docker compose logs --tail=80 web`: consultar los errores de la aplicación.
+- `docker compose exec web flask --app app db migrate`: generar una migración.
+- `docker compose exec web flask --app app db upgrade`: aplicar las migraciones.
+- `docker compose exec web flask --app app db current`: consultar la migración actual.
+- `curl -I http://localhost`: verificar la respuesta del servidor.
+- `docker compose down`: detener los contenedores.
 
+## Problemas encontrados y soluciones
 
+Durante el despliegue se presentó un error interno del servidor debido a que la tabla de videojuegos no existía en la nueva base de datos.
 
-Utilicé Python, Flask, unittest, MySQL, SQLAlchemy y las librerías pytest y pytest-flask.
+Para solucionar este problema, revisé los registros del contenedor, generé una nueva migración y la apliqué correctamente. Posteriormente, guardé los cambios en el repositorio de GitHub.
 
+## Pruebas de funcionamiento
 
+Se realizaron las siguientes pruebas:
 
-Creé una base de datos independiente llamada `juegos\_test` para ejecutar las pruebas sin afectar los registros de mi base de datos original.
+| Prueba | Resultado |
+|---|---|
+| Registro de usuarios | Exitoso |
+| Inicio de sesión | Exitoso |
+| Listado de videojuegos | Exitoso |
+| Creación de videojuegos | Exitoso |
+| Edición de videojuegos | Exitoso |
+| Eliminación de videojuegos | Exitoso |
+| Cierre de sesión | Exitoso |
 
+## Evidencias
 
+### Ejecución de los contenedores
 
-\## Cobertura de pruebas
+### Registro de usuario
 
+### Inicio de sesión
 
+### Listado de videojuegos
 
-\*\*Modelos (`test\_models.py`):\*\* Verifiqué que se pudiera crear y guardar correctamente un videojuego en la base de datos mediante `assertEqual()`.
+### Creación de videojuegos
 
+### Edición de videojuegos
 
+### Eliminación de videojuegos
 
-\*\*Rutas (`test\_routes.py`):\*\* Comprobé que las rutas `/` y `/juegos` solicitaran autenticación y redirigieran al formulario de inicio de sesión cuando el usuario no estuviera autenticado.
+## Conclusión
 
+Con esta actividad aprendí a configurar y desplegar una aplicación web en un entorno de producción utilizando Docker y Docker Compose. También comprendí la importancia de utilizar variables de entorno para proteger las credenciales, administrar las migraciones de la base de datos y utilizar Gunicorn como servidor de producción.
 
-
-\*\*API REST (`test\_api.py`):\*\* Comprobé que el endpoint `GET /api/juegos` devolviera una respuesta HTTP 200 y una lista de videojuegos en formato JSON.
-
-
-
-\## Ejecución de pruebas
-
-
-
-Para ejecutar las pruebas utilicé el siguiente comando:
-
-
-
-`python -m unittest discover -v tests`
-
-
-
-También guardé la salida completa de la ejecución en el archivo `results.txt`.
-
-
-
-\## Resultados obtenidos
-
-
-
-Se ejecutaron cuatro pruebas unitarias y todas finalizaron correctamente.
-
-
-
-\- Pruebas de modelos: 1 aprobada.
-
-\- Pruebas de rutas: 2 aprobadas.
-
-\- Pruebas de API: 1 aprobada.
-
-\- Total: 4 pruebas aprobadas, sin errores.
-
-
-
-\## Retos encontrados y soluciones
-
-
-
-Durante la actividad encontré algunos problemas de configuración, como la ausencia del entorno virtual, dependencias faltantes y variables de entorno no configuradas. Los solucioné creando el entorno virtual, instalando las librerías necesarias y configurando las variables correspondientes.
-
-
-
-También tuve que integrar la API REST al proyecto de videojuegos con autenticación, ya que originalmente estaba desarrollada en otro proyecto.
-
-
-
-Al ejecutar todas las pruebas juntas, encontré un error porque existían registros de pruebas anteriores en la base de datos. Lo solucioné limpiando los registros de videojuegos antes de realizar la prueba del modelo.
-
-
-
-Finalmente, corregí un error de indentación en el archivo `test\_models.py` y logré ejecutar todas las pruebas satisfactoriamente.
-
-
-
-\## Conclusión
-
-
-
-Con esta actividad comprendí la importancia de las pruebas unitarias para verificar el funcionamiento de una aplicación. Aprendí a utilizar `setUp()`, `tearDown()` y diferentes aserciones de Python para comprobar los resultados esperados. Además, confirmé la utilidad de trabajar con una base de datos exclusiva para pruebas, evitando afectar la información original del proyecto.
-
+El despliegue se realizó correctamente mediante GitHub Codespaces y se comprobó el funcionamiento de las principales características de la aplicación.
